@@ -1,0 +1,81 @@
+  /* create table student (
+    student_id int primary key,
+    name varchar(50),
+    city varchar(20),
+    grade varchar(10),
+    marks int not null);
+   */
+    --select * from student;
+    /*sert into student
+    (student_id, name, city, grade, marks)
+    values
+    (1, "Aisha", "Mumbai", "A", 95),
+    (2, "Rahul", "Pune", "B", 78),
+    (3, "Sara", "Mumbai", "A", 88),
+    (4, "Aman", "Delhi", "A", 92),
+    (5, "Zoya", "Pune", "B", 65),
+    (6, "Arjun", "Delhi", "A", 85),
+    (7, "Neha", "Mumbai", "B", 72),
+    (8, "Kabir", "Pune", "A", 91),
+    (9, "Riya", "Delhi", "B", 60),
+    (10, "Dev", "Mumbai", "A", 98);
+    */
+    --Display only the names of all students.
+    -- select name from student;
+
+/* Find students who belong to Mumbai.
+select * from student 
+where city = "Mumbai" */
+
+/* Display students whose marks are greater than 80. 
+select * from student 
+where marks > 80; */
+
+/* Find students whose grade is A. 
+select * from student 
+where grade = "A"  */
+
+/* Display all unique cities from the student table. 
+select distinct city from student;  */
+
+/* Display students whose marks are between 70 and 90. 
+select * from student 
+where marks between 70 and 90; */
+
+/* Find students who belong to Delhi and have marks greater than 80. 
+select * from student 
+where city = "Delhi" and marks > 80; */
+
+/* Display all students in descending order of their marks. 
+select * from student 
+order by marks desc; */
+
+/* Find the top 3 students with the highest marks. 
+select * from student 
+order by marks desc
+limit 3; */
+
+/* Display students whose names start with the letter A. 
+select * from student
+where name like 'A%'; */
+
+/* Find the total number of students in the table. 
+select count(*) as total_student
+from student; */
+
+/* Find the average marks of all students. 
+select avg(marks) as average_marks
+from student; */ 
+
+/* Find the maximum marks obtained by students in each city. 
+select city, max(marks) as Maximum_Marks
+from student
+group by city
+order by max(marks); */
+
+/* Find cities where the average marks of students are greater than 80. 
+select city, avg(marks) as Average_Marks
+from student 
+group by city
+having avg(marks) > 80 
+order by avg(marks) desc;  */
