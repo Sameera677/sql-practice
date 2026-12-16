@@ -79,3 +79,40 @@ from student
 group by city
 having avg(marks) > 80 
 order by avg(marks) desc;  */
+
+--------------------------Challenging questions---------------------------
+
+/* Find students whose marks are greater than the average marks of all students.
+select *
+from student 
+where marks > (select avg(marks) from student) */
+
+/* Find the second-highest marks in the student table. 
+select distinct marks
+from student 
+order by marks desc 
+limit 1 offset 1; */ 
+
+/* Display the number of students in each city. 
+select city, count(name) as Number_of_Students
+from student 
+group by city
+order by Number_of_Students desc; */ 
+
+/* Find the city having the highest average marks. 
+SELECT city, AVG(marks) AS Average_Marks
+FROM student
+GROUP BY city
+ORDER BY Average_Marks DESC
+LIMIT 1; */
+
+/* Display students who scored more than 80 OR belong to Mumbai. 
+select * from student 
+where marks > 80 or city = "Mumbai"
+order by marks desc; */
+
+/* Find grades having more than 3 students 
+SELECT grade, COUNT(*) AS Number_of_Students
+FROM student
+GROUP BY grade
+HAVING COUNT(*) > 3; */
